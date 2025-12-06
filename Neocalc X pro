@@ -1,0 +1,407 @@
+BRAND DNA
+Name: NeoCalc X Pro
+Tagline: “Calculate Beyond Limits”
+Personality: Hyper-intelligent, confident, unobtrusive, “Tesla of calculators”.
+Voice & Tone: Concise, optimistic, slightly playful (“Nice equation – solved in 0.08 s”).
+Icon Metaphor: A neon-stroked “X” that morphs into an ∞ symbol when tapped (3-D parallax on tilt).
+2. 
+DESIGN SYSTEM
+Color Palette (WCAG-AAA compliant) Dark Mode
+ • Background #0A0A0F
+ • Surface 1 #121218 (cards)
+ • Surface 2 #1C1C24 (buttons)
+ • Neon Core #00F5FF (primary accent)
+ • Neon Second #7B4CFF (secondary)
+ • Success #00FF9D
+ • Warning #FFD600
+ • Error #FF4D4D
+Light Mode
+ • Background #FFFFFF
+ • Surface 1 #F5F7FA
+ • Surface 2 #E4E8F0
+ • Neon Core #0099CC
+ • Neon Second #6A3FC6
+Glassmorphism
+ • 60 % opaque blurred background
+ • 1 px inner border 35 % white
+ • Drop-shadow y4 b40 #000 8 %
+Typography
+ • Display : “SF Pro Display” 36-48 pt
+ • Body : “Inter” 15-17 pt
+ • Mono : “JetBrains Mono” for numbers & code
+ • Icons : Custom 3-D outlined set exported @4× (SVG + Lottie for animation)
+Elevation & Motion
+ • Buttons : 2 % lift on press, 0.3 s cubic-bezier(0.34, 1.56, 0.64, 1)
+ • Screen transitions : shared-element z-axis flip 250 ms
+ • Haptic : light impact (iOS 15 UIImpactFeedbackStyleLight) or Android EFFECT_CLICK
+3. 
+ICONOGRAPHY (SVG 64×64 0 0 64 64)
+Each icon is a 2-D line drawing extruded 4 px with 45° neon rim light.
+Examples (paste into any vector tool):
+• AI Auto-Solve
+
+
+• Matrix
+
+
+
+(Complete 65-icon library supplied in /assets/icons/)
+4. 
+INFORMATION ARCHITECTURE
+Root Shell (bottom nav, 4 tabs)
+Calc Converter
+Each tab is a “Hub” that expands horizontally into contextual ribbons (think Figma’s properties panel).
+5. 
+UI SCREENS (PIXEL-MEASURED)
+Screen 1 — Basic / Scientific Hub
+ 
+Safe-area insets 16 px
+ 
+Output pane 180 px high, glass card, live drop-shadow
+ 
+History rail (left edge) collapsible, 88 px wide, shows last 5 calculations
+ 
+Keypad 8 px spacing, 64 × 64 px keys (dynamic type scales to 120 % for accessibility)
+ 
+Deg/Rad toggle floats top-right with neon pill 36 px high
+ 
+Swipe-left on display → deletes last token; haptic + red flash 80 ms
+Screen 2 — AI Lens (Camera / Voice / Graph)
+ 
+Real-time view-finder 100 % viewport
+ 
+Overlay: blue bounding box when math detected
+ 
+Bottom sheet: step-by-step cards (Material 3 “Dawn” theme)
+ 
+Voice waveform neon bar (24 px) pulses while listening
+ 
+Graph card auto-expands to full-height on pinch-out
+Screen 3 — Converter
+ 
+Top segmented control: Currency | Units | Finance
+ 
+Currency: base selector always pinned left; rates update via background worker every 30 min
+ 
+Pull-to-refresh spins a neon circular loader
+Screen 4 — Tools
+ 
+Grid 2×3 adaptive >600 px becomes 3×2
+ 
+Each tool card 144 × 144 pt, glass, 12 % lift on hover (desktop) or tap (mobile)
+Screen 5 — Matrix / Statistics / Programming
+ 
+Dedicated scientific keyboard with tab-bar to switch categories
+ 
+Matrix editor: spreadsheet-like cells; long-press to auto-fill sequence
+Screen 6 — Settings & Cloud Sync
+ 
+Neon toggle switches
+ 
+Apple Sign-In / Google One-Tap at top
+ 
+Export History: PDF + CSV + LaTeX
+6. 
+MICRO-INTERACTIONS
+• Button press: 90 % scale + 0.3 s spring + haptic
+• Long-press “=” : invokes AI Auto-Solve (if equation is solvable)
+• Successful scan: neon check-mark draws itself (trim-path 400 ms)
+• Error: whole screen shakes 4 px left-right 200 ms + red edge-glow
+• Graph rendered via Metal / Vulkan – vertices animate in 800 ms (cascade)
+7. 
+AI PIPELINE (CLOUD + ON-DEVICE)
+On-Device (Core ML / TFLite)
+ • OCR model: MathPix-like custom CNN ≤ 6 MB
+ • Voice: wav2vec2-tiny (38 MB) streamed with 240 ms latency
+ • Auto-correction: rules-based + transformer-small (16 MB)
+Cloud (GPT-4o-mini)
+ • Step-by-step solver when user taps “Explain”
+ • Graph symbolic simplification (SymPy)
+ • Rate-limited 100 calls/day free; Pro subscription unlimited
+Privacy
+ • Camera frames processed on-device; only cropped equation sent if user taps “Explain”
+ • Voice audio discarded after transcription
+8. 
+FEATURE MATRIX
+Basic & Scientific ✅
+Trigonometry (rad/deg) ✅
+Log / Ln / e^x / x^y ✅
+Fraction display (pretty-print) ✅
+nPr, nCr, MOD, INT ✅
+Complex numbers (a+bi) ✅
+Matrix + Determinant + Inverse ✅
+Equation solver (up to 4°) ✅
+Statistics (σ, Σ, median, Q1) ✅
+Base-N (BIN/OCT/HEX) ✅
+Currency (150+ live) ✅
+Units (28 categories, 900+ ) ✅
+Financial (EMI, ROI, NPV, IRR) ✅
+AI Auto-Solve ✅
+AI Camera Solve ✅
+AI Voice Solve ✅
+AI Graph Generator ✅
+AI Error-Fix ✅
+Chemistry (periodic table) ✅
+Physics (50+ formulas) ✅
+Programming (hash, color, ascii)✅
+Cloud Sync (encrypted) ✅
+Export History (PDF/CSV/LaTeX) ✅
+Widgets (iOS / Android) ✅
+Apple Watch / Wear OS mini ✅
+macOS / Windows / Linux (Qt) ✅
+9. 
+UX FLOW (USER JOURNEY)
+1. 
+Launch → biometric auth (optional) → last state restored in 400 ms
+2. 
+Daily user: types 347+598 → sees result 945 → swipes down → memory panel shows 945 → taps “Save Favorite”
+3. 
+Student: opens AI Lens → scans quadratic → sees steps & graph → taps “Share” → generates PNG → AirDrop
+4. 
+Finance user: Converter → Currency → sets USD→EUR → enables offline mode → rates cached 30 days
+5. 
+Power user: Settings → Appearance → Neon tint → picks custom hue → live preview
+10. 
+CLOUD & OFFLINE STRATEGY
+• Firebase / Supabase fallback for sync
+• Realm (mobile) & SQLite (desktop) for offline cache
+• End-to-end AES-256; user holds key via Secure Enclave
+• Pro users: automatic encrypted backup every 24 h
+11. 
+ACCESSIBILITY
+• VoiceOver: custom rotor for “History”, “Favorites”, “AI Explanation”
+• Dynamic Type: UI scales to 135 % without truncation
+• High-contrast mode: neon colors shift to 4.5:1 ratio
+• Sound-only mode: sonified graphs (tone pitch ∝ y-value) for visually-impaired users
+12. 
+SCREENSHOTS & PROMO ASSETS
+Deliverables zip (/promo)
+ 
+6 phone frames (iPhone 15 + Pixel 8) mock-ups 1290×2796
+ 
+3 tablet mock-ups (iPad Pro 12.9)
+ 
+2 desktop (MacBook Pro & Surface)
+ 
+App-store icons 1024×1024 (dark & light)
+ 
+3-second Lottie animation for Google Play “feature graphic”
+ 
+Source files: Figma (.fig) + Sketch (.sketch) + Affinity (.afdesign)
+13. 
+ROADMAP (POST V1)
+Q2 2026 – Apple Vision Pro spatial calculator (3-D graphs float in room)
+Q3 2026 – Plug-in SDK (community formulas)
+Q4 2026 – On-device LLM (Gemini Nano) for 100 % offline explanations
+14. 
+HAND-OFF CHECKLIST FOR DEVS
+[ ] Export design tokens as .json (includes rgba, spacing, motion curves)
+[ ] Generate Material 3 & Human Interface themes from tokens
+[ ] Provide dark/light preview in Storybook / SwiftUI Preview
+[ ] Include unit-test stubs for every AI feature (mock JSON in /tests)
+[ ] Add fastlane screenshots pipeline (automated 20-language capture)
+You now have every pixel, color, motion curve, AI spec, and asset name needed to ship NeoCalc X Pro.
+Build it – and calculators will never look the same again.BRAND DNA
+Name: NeoCalc X Pro
+Tagline: “Calculate Beyond Limits”
+Personality: Hyper-intelligent, confident, unobtrusive, “Tesla of calculators”.
+Voice & Tone: Concise, optimistic, slightly playful (“Nice equation – solved in 0.08 s”).
+Icon Metaphor: A neon-stroked “X” that morphs into an ∞ symbol when tapped (3-D parallax on tilt).
+2. 
+DESIGN SYSTEM
+Color Palette (WCAG-AAA compliant) Dark Mode
+ • Background #0A0A0F
+ • Surface 1 #121218 (cards)
+ • Surface 2 #1C1C24 (buttons)
+ • Neon Core #00F5FF (primary accent)
+ • Neon Second #7B4CFF (secondary)
+ • Success #00FF9D
+ • Warning #FFD600
+ • Error #FF4D4D
+Light Mode
+ • Background #FFFFFF
+ • Surface 1 #F5F7FA
+ • Surface 2 #E4E8F0
+ • Neon Core #0099CC
+ • Neon Second #6A3FC6
+Glassmorphism
+ • 60 % opaque blurred background
+ • 1 px inner border 35 % white
+ • Drop-shadow y4 b40 #000 8 %
+Typography
+ • Display : “SF Pro Display” 36-48 pt
+ • Body : “Inter” 15-17 pt
+ • Mono : “JetBrains Mono” for numbers & code
+ • Icons : Custom 3-D outlined set exported @4× (SVG + Lottie for animation)
+Elevation & Motion
+ • Buttons : 2 % lift on press, 0.3 s cubic-bezier(0.34, 1.56, 0.64, 1)
+ • Screen transitions : shared-element z-axis flip 250 ms
+ • Haptic : light impact (iOS 15 UIImpactFeedbackStyleLight) or Android EFFECT_CLICK
+3. 
+ICONOGRAPHY (SVG 64×64 0 0 64 64)
+Each icon is a 2-D line drawing extruded 4 px with 45° neon rim light.
+Examples (paste into any vector tool):
+• AI Auto-Solve
+
+
+• Matrix
+
+
+
+(Complete 65-icon library supplied in /assets/icons/)
+4. 
+INFORMATION ARCHITECTURE
+Root Shell (bottom nav, 4 tabs)
+Calc Converter
+Each tab is a “Hub” that expands horizontally into contextual ribbons (think Figma’s properties panel).
+5. 
+UI SCREENS (PIXEL-MEASURED)
+Screen 1 — Basic / Scientific Hub
+ 
+Safe-area insets 16 px
+ 
+Output pane 180 px high, glass card, live drop-shadow
+ 
+History rail (left edge) collapsible, 88 px wide, shows last 5 calculations
+ 
+Keypad 8 px spacing, 64 × 64 px keys (dynamic type scales to 120 % for accessibility)
+ 
+Deg/Rad toggle floats top-right with neon pill 36 px high
+ 
+Swipe-left on display → deletes last token; haptic + red flash 80 ms
+Screen 2 — AI Lens (Camera / Voice / Graph)
+ 
+Real-time view-finder 100 % viewport
+ 
+Overlay: blue bounding box when math detected
+ 
+Bottom sheet: step-by-step cards (Material 3 “Dawn” theme)
+ 
+Voice waveform neon bar (24 px) pulses while listening
+ 
+Graph card auto-expands to full-height on pinch-out
+Screen 3 — Converter
+ 
+Top segmented control: Currency | Units | Finance
+ 
+Currency: base selector always pinned left; rates update via background worker every 30 min
+ 
+Pull-to-refresh spins a neon circular loader
+Screen 4 — Tools
+ 
+Grid 2×3 adaptive >600 px becomes 3×2
+ 
+Each tool card 144 × 144 pt, glass, 12 % lift on hover (desktop) or tap (mobile)
+Screen 5 — Matrix / Statistics / Programming
+ 
+Dedicated scientific keyboard with tab-bar to switch categories
+ 
+Matrix editor: spreadsheet-like cells; long-press to auto-fill sequence
+Screen 6 — Settings & Cloud Sync
+ 
+Neon toggle switches
+ 
+Apple Sign-In / Google One-Tap at top
+ 
+Export History: PDF + CSV + LaTeX
+6. 
+MICRO-INTERACTIONS
+• Button press: 90 % scale + 0.3 s spring + haptic
+• Long-press “=” : invokes AI Auto-Solve (if equation is solvable)
+• Successful scan: neon check-mark draws itself (trim-path 400 ms)
+• Error: whole screen shakes 4 px left-right 200 ms + red edge-glow
+• Graph rendered via Metal / Vulkan – vertices animate in 800 ms (cascade)
+7. 
+AI PIPELINE (CLOUD + ON-DEVICE)
+On-Device (Core ML / TFLite)
+ • OCR model: MathPix-like custom CNN ≤ 6 MB
+ • Voice: wav2vec2-tiny (38 MB) streamed with 240 ms latency
+ • Auto-correction: rules-based + transformer-small (16 MB)
+Cloud (GPT-4o-mini)
+ • Step-by-step solver when user taps “Explain”
+ • Graph symbolic simplification (SymPy)
+ • Rate-limited 100 calls/day free; Pro subscription unlimited
+Privacy
+ • Camera frames processed on-device; only cropped equation sent if user taps “Explain”
+ • Voice audio discarded after transcription
+8. 
+FEATURE MATRIX
+Basic & Scientific ✅
+Trigonometry (rad/deg) ✅
+Log / Ln / e^x / x^y ✅
+Fraction display (pretty-print) ✅
+nPr, nCr, MOD, INT ✅
+Complex numbers (a+bi) ✅
+Matrix + Determinant + Inverse ✅
+Equation solver (up to 4°) ✅
+Statistics (σ, Σ, median, Q1) ✅
+Base-N (BIN/OCT/HEX) ✅
+Currency (150+ live) ✅
+Units (28 categories, 900+ ) ✅
+Financial (EMI, ROI, NPV, IRR) ✅
+AI Auto-Solve ✅
+AI Camera Solve ✅
+AI Voice Solve ✅
+AI Graph Generator ✅
+AI Error-Fix ✅
+Chemistry (periodic table) ✅
+Physics (50+ formulas) ✅
+Programming (hash, color, ascii)✅
+Cloud Sync (encrypted) ✅
+Export History (PDF/CSV/LaTeX) ✅
+Widgets (iOS / Android) ✅
+Apple Watch / Wear OS mini ✅
+macOS / Windows / Linux (Qt) ✅
+9. 
+UX FLOW (USER JOURNEY)
+1. 
+Launch → biometric auth (optional) → last state restored in 400 ms
+2. 
+Daily user: types 347+598 → sees result 945 → swipes down → memory panel shows 945 → taps “Save Favorite”
+3. 
+Student: opens AI Lens → scans quadratic → sees steps & graph → taps “Share” → generates PNG → AirDrop
+4. 
+Finance user: Converter → Currency → sets USD→EUR → enables offline mode → rates cached 30 days
+5. 
+Power user: Settings → Appearance → Neon tint → picks custom hue → live preview
+10. 
+CLOUD & OFFLINE STRATEGY
+• Firebase / Supabase fallback for sync
+• Realm (mobile) & SQLite (desktop) for offline cache
+• End-to-end AES-256; user holds key via Secure Enclave
+• Pro users: automatic encrypted backup every 24 h
+11. 
+ACCESSIBILITY
+• VoiceOver: custom rotor for “History”, “Favorites”, “AI Explanation”
+• Dynamic Type: UI scales to 135 % without truncation
+• High-contrast mode: neon colors shift to 4.5:1 ratio
+• Sound-only mode: sonified graphs (tone pitch ∝ y-value) for visually-impaired users
+12. 
+SCREENSHOTS & PROMO ASSETS
+Deliverables zip (/promo)
+ 
+6 phone frames (iPhone 15 + Pixel 8) mock-ups 1290×2796
+ 
+3 tablet mock-ups (iPad Pro 12.9)
+ 
+2 desktop (MacBook Pro & Surface)
+ 
+App-store icons 1024×1024 (dark & light)
+ 
+3-second Lottie animation for Google Play “feature graphic”
+ 
+Source files: Figma (.fig) + Sketch (.sketch) + Affinity (.afdesign)
+13. 
+ROADMAP (POST V1)
+Q2 2026 – Apple Vision Pro spatial calculator (3-D graphs float in room)
+Q3 2026 – Plug-in SDK (community formulas)
+Q4 2026 – On-device LLM (Gemini Nano) for 100 % offline explanations
+14. 
+HAND-OFF CHECKLIST FOR DEVS
+[ ] Export design tokens as .json (includes rgba, spacing, motion curves)
+[ ] Generate Material 3 & Human Interface themes from tokens
+[ ] Provide dark/light preview in Storybook / SwiftUI Preview
+[ ] Include unit-test stubs for every AI feature (mock JSON in /tests)
+[ ] Add fastlane screenshots pipeline (automated 20-language capture)
+You now have every pixel, color, motion curve, AI spec, and asset name needed to ship NeoCalc X Pro.
+Build it – and calculators will never look the same again.
